@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FABTRON GLOBAL</title><meta name="theme-color" content="#0A0A0A"><style>
+:root{--bg:#0A0A0A;--card:#161616;--ink:#F2ECDD;--soft:#A39A86;--line:#4A3E1F;--gold:#E6C46A;--goldg:linear-gradient(110deg,#FCE394,#C28F2E 50%,#EBC56B);--danger:#E5604F}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#2A2010 0,#0A0A0A 55%) no-repeat,var(--bg);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+a{color:var(--gold)}
+.brand{font-weight:800;font-size:20px;letter-spacing:.08em;text-decoration:none;color:var(--gold);display:inline-flex;align-items:center;gap:10px}
+.mini{width:38px;height:38px;border:2px solid var(--gold);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+header{padding:6px 0 18px}
+h1{font-size:28px;margin:0 0 6px}h2{font-size:20px;margin:0 0 10px;color:var(--gold)}
+.gt{color:var(--gold);letter-spacing:.06em}
+.sub{color:var(--soft);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;display:block}
+.card img,.ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#222}
+.ph{display:flex;align-items:center;justify-content:center;color:var(--soft)}
+.cb{padding:12px 14px}.cb h3{margin:0 0 4px;font-size:17px}
+.tag{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase}.price{font-weight:700;color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip,.btn{font:700 15px system-ui,sans-serif;border-radius:12px;cursor:pointer;padding:11px 18px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px}
+.chip.on{background:var(--goldg);color:#1A1405;border-color:transparent}
+.btn{border:0;background:var(--goldg);color:#1A1405;text-decoration:none;display:inline-block;letter-spacing:.08em}
+.btn.alt{background:transparent;color:var(--gold);border:1.5px solid var(--line)}
+.btn.red{background:var(--danger);color:#fff}.btn.sm{padding:7px 12px;font-size:14px;letter-spacing:0}
+.detail{display:grid;gap:22px}@media(min-width:700px){.detail{grid-template-columns:1fr 1fr}}
+.detail img,.detail .ph{border-radius:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:12px}
+input,textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#0F0F0F;color:var(--ink);font:16px system-ui,sans-serif}
+input::placeholder,textarea::placeholder{color:#6F675A}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.msg{min-height:22px;margin:10px 0 0;color:var(--danger);text-align:center}.msg.ok{color:#6FCF8A}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#qrbox{margin:0 0 18px}#qrbox .inner{display:inline-block;background:#fff;color:#111;padding:16px;border-radius:14px;text-align:center}#qrbox .sub{color:#555}
+/* Login page */
+.lpage{min-height:92vh;display:flex;align-items:center;justify-content:center}
+.lcard{width:100%;max-width:420px;background:linear-gradient(160deg,#2A2112,#141414 45%);border:1px solid var(--gold);border-radius:34px;padding:34px 26px 26px;box-shadow:0 0 60px rgba(230,196,106,.08)}
+.logo{width:96px;height:96px;margin:0 auto 22px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 38px system-ui,sans-serif;color:var(--gold)}
+.lcard h1{text-align:center;font-size:27px}
+.tagline{text-align:center;color:var(--soft);letter-spacing:.3em;font-size:11px;margin:0 0 28px}
+.lbl{color:var(--gold);letter-spacing:.14em;font-size:13px;font-weight:600}
+.lcard .btn{width:100%;padding:16px;font-size:16px;margin-top:6px}
+.foot{text-align:center;border-top:1px solid var(--line);margin-top:24px;padding-top:18px;color:var(--soft);font-size:14px}
+.foot p{margin:4px 0}.foot b{color:var(--gold);letter-spacing:.08em}
+footer.foot{margin-top:40px}
+
+</style></head>
+<body><div class="wrap"><header><a class="brand" href="#"><span class="mini">FG</span> FABTRON GLOBAL</a></header><main id="app"></main><footer class="foot"><b>FOUNDER : AFSAL</b><p>&copy; 2026 FABTRON GLOBAL</p></footer></div>
+<script>
+const app = document.getElementById('app'); let P = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = p => p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}">` : '<div class="ph">Photo nahi hai</div>';
+const rs = n => n ? '₹' + Number(n).toLocaleString('en-IN') : '';
+
+function home(f = 'all') {
+  const cats = [...new Set(P.map(p => p.category).filter(Boolean))];
+  const list = P.filter(p => f === 'all' || p.category === f);
+  app.innerHTML = `<h1>Hamare products</h1><div class="chips">` +
+    ['all', ...cats].map(c => `<button class="chip ${c === f ? 'on' : ''}" data-f="${esc(c)}">${c === 'all' ? 'Sab' : esc(c)}</button>`).join('') +
+    `</div>` + (list.length ? `<div class="grid">` + list.map(p =>
+      `<a class="card" href="#${p.id}">${img(p)}<div class="cb"><div class="tag">${esc(p.category)}</div><h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div></div></a>`).join('') + `</div>`
+      : `<p class="sub">Abhi koi product nahi hai.</p>`);
+  app.querySelectorAll('.chip').forEach(b => b.onclick = () => home(b.dataset.f));
+}
+function detail(p) {
+  app.innerHTML = `<p><a href="#">← Sab products</a></p><div class="detail">${img(p)}<div><div class="tag">${esc(p.category)}</div><h1>${esc(p.name)}</h1><p class="price" style="font-size:22px">${rs(p.price)}</p><p>${esc(p.description).replace(/\n/g, '<br>')}</p></div></div>`;
+}
+function route() { const p = P.find(x => x.id === location.hash.slice(1)); p ? detail(p) : home(); scrollTo(0, 0); }
+fetch('/api/products').then(r => r.json()).then(d => { P = d; route(); });
+addEventListener('hashchange', route);
+</script></body></html>
